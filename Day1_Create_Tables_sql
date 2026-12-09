@@ -1,0 +1,43 @@
+-- Kalgold Mine - Day 1: Create Tables
+-- By Harold Mambalo - Kraaipan
+
+CREATE DATABASE KalgoldMine;
+USE KalgoldMine;
+
+CREATE TABLE Employees (
+  EmployeeID INT PRIMARY KEY,
+  FullName VARCHAR(100),
+  Town VARCHAR(50),
+  Department VARCHAR(50)
+);
+
+CREATE TABLE Production (
+  ProductionID INT PRIMARY KEY,
+  EmployeeID INT,
+  Shift VARCHAR(20),
+  TonsMined DECIMAL(10,2),
+  ProductionDate DATE,
+  FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+);
+
+CREATE TABLE SHEQ (
+  SHEQID INT PRIMARY KEY,
+  EmployeeID INT,
+  IncidentType VARCHAR(100),
+  IncidentDate DATE,
+  FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+);
+
+-- Sample Data - Kraaipan Employees
+INSERT INTO Employees VALUES (1, 'Harold Mambalo', 'Kraaipan', 'IT');
+INSERT INTO Employees VALUES (2, 'Thabo Molefe', 'Kraaipan', 'Mining');
+INSERT INTO Employees VALUES (3, 'Kabelo Seiso', 'Mahikeng', 'Mining');
+INSERT INTO Employees VALUES (4, 'Dikeledi Moeng', 'Kraaipan', 'Mining');
+
+INSERT INTO Production VALUES (1, 2, 'Day Shift', 120.50, '2026-12-01');
+INSERT INTO Production VALUES (2, 3, 'Night Shift', 95.00, '2026-12-01');
+INSERT INTO Production VALUES (3, 2, 'Day Shift', 110.00, '2026-12-02');
+INSERT INTO Production VALUES (4, 4, 'Day Shift', 130.25, '2026-12-02');
+
+INSERT INTO SHEQ VALUES (1, 2, 'Safety Inspection', '2026-12-01');
+INSERT INTO SHEQ VALUES (2, 3, 'Pre-Shift Checklist', '2026-12-01');
