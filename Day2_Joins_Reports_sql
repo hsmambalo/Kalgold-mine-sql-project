@@ -1,0 +1,30 @@
+-- Kalgold Mine - Day 2: Joins and Reports
+-- By Harold Mambalo
+
+-- 1. Production per Employee
+SELECT e.FullName, e.Town, p.Shift, p.TonsMined, p.ProductionDate
+FROM Production p
+JOIN Employees e ON p.EmployeeID = e.EmployeeID;
+
+-- 2. Total Tons per Shift
+SELECT Shift, SUM(TonsMined) AS TotalTons
+FROM Production
+GROUP BY Shift;
+
+-- 3. Total Tons per Employee
+SELECT e.FullName, SUM(p.TonsMined) AS TotalTons
+FROM Production p
+JOIN Employees e ON p.EmployeeID = e.EmployeeID
+GROUP BY e.FullName
+ORDER BY TotalTons DESC;
+
+-- 4. Production per Town
+SELECT e.Town, SUM(p.TonsMined) AS TotalTons
+FROM Production p
+JOIN Employees e ON p.EmployeeID = e.EmployeeID
+GROUP BY e.Town;
+
+-- 5. Employees with SHEQ Records
+SELECT e.FullName, s.IncidentType, s.IncidentDate
+FROM Employees e
+JOIN SHEQ s ON e.EmployeeID = s.EmployeeID;
