@@ -1,0 +1,28 @@
+-- Kalgold Mine - Day 3: Data Cleaning
+-- By Harold Mambalo - Kraaipan
+
+-- 1. Find NULL Town names
+SELECT * FROM Employees WHERE Town IS NULL;
+
+-- 2. Fix NULL Town - assume Kraaipan if missing
+UPDATE Employees SET Town = 'Kraaipan' WHERE Town IS NULL;
+
+-- 3. Fix Town name spelling - standardize Kraaipan
+UPDATE Employees SET Town = 'Kraaipan' WHERE Town IN ('Kraaipan ', 'kraaipan', 'KRAAIPAN', 'Kraaipam');
+
+-- 4. Fix Mahikeng spelling
+UPDATE Employees SET Town = 'Mahikeng' WHERE Town IN ('Mahikeng ', 'mahikeng', 'Mafikeng');
+
+-- 5. Remove Duplicate Production rows
+WITH CTE_Dup AS (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY EmployeeID, Shift, ProductionDate, TonsMined ORDER BY ProductionID) AS rn
+  FROM Production
+)
+DELETE FROM CTE_Dup WHERE rn > 1;
+
+-- 6. Remove NULL TonsMined
+DELETE FROM Production WHERE TonsMined IS NULL;
+
+-- 7. Check Clean Data
+SELECT Town, COUNT(*) AS EmployeeCount FROM Employees GROUP BY Town;
+SELECT Shift, SUM(TonsMined) AS TotalTons FROM Production GROUP BY Shift;
